@@ -1,0 +1,19 @@
+{
+  "text.autoconfig.autotorch.title": "Defalt's AutoTorch Reforged",
+  "text.autoconfig.autotorch.option.enabled": "Ativar AutoTorch",
+  "text.autoconfig.autotorch.option.lightLevel": "Luz mínima de bloco",
+  "text.autoconfig.autotorch.option.accuratePlacement": "Colocação precisa",
+  "text.autoconfig.autotorch.option.hudVisible": "Mostrar status",
+  "text.autoconfig.autotorch.option.hudX": "Posição X do status",
+  "text.autoconfig.autotorch.option.hudY": "Posição Y do status",
+  "autotorch.config.placement": "Colocação",
+  "autotorch.config.hud": "HUD",
+  "autotorch.config.accurate_tooltip": "Mira para baixo ao colocar a tocha.",
+  "autotorch.config.restore": "Restaurar padrões",
+  "autotorch.config.save": "Salvar",
+  "autotorch.config.save_failed": "Falha ao salvar. Tente novamente.",
+  "autotorch.status.on": "ON",
+  "autotorch.status.off": "OFF",
+  "autotorch.autotorch.toggle": "Alternar AutoTorch",
+  "category.autotorch.main": "AutoTorch"
+}

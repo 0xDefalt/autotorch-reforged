@@ -1,9 +1,8 @@
 package io.github.defalt.autotorch.client.render;
 
-import io.github.defalt.autotorch.client.config.AutoTorchConfig;
-import io.github.defalt.autotorch.client.config.AutoTorchConfigManager;
+import io.github.defalt.autotorch.application.ManageSettings;
+import io.github.defalt.autotorch.domain.AutoTorchSettings;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
@@ -12,27 +11,36 @@ import net.minecraft.resources.Identifier;
 public final class AutoTorchHudRenderer {
 
     private static final Identifier STATUS_HUD_ID = Identifier.fromNamespaceAndPath("autotorch", "status");
-    private static final int STATUS_ON_COLOR = 0xFF55FF55;
-    private static final int STATUS_OFF_COLOR = 0xFFFF5555;
+    private static final int STATUS_BACKGROUND = 0x4D000000;
+    private static final int STATUS_PADDING = 2;
+    private static final Component STATUS_ON = status("autotorch.status.on", 0xA6E3A1);
+    private static final Component STATUS_OFF = status("autotorch.status.off", 0xF38BA8);
 
     private AutoTorchHudRenderer() {
-        // TODO: not yet implemented
     }
 
-    public static void register() {
-        HudElementRegistry.addLast(STATUS_HUD_ID, AutoTorchHudRenderer::render);
+    public static void register(ManageSettings settings) {
+        HudElementRegistry.addLast(STATUS_HUD_ID, (context, deltaTracker) -> render(context, settings.current()));
     }
 
-    private static void render(GuiGraphicsExtractor context, DeltaTracker deltaTracker) {
+    private static void render(GuiGraphicsExtractor context, AutoTorchSettings settings) {
         Minecraft client = Minecraft.getInstance();
-        AutoTorchConfig config = AutoTorchConfigManager.getAutoTorchConfig();
-        if (client.player == null || client.level == null || !config.hudVisible) {
+        if (client.player == null || client.level == null || !settings.hudVisible()) {
             return;
         }
 
-        Component status = Component.translatable(config.enabled ? "autotorch.status.on" : "autotorch.status.off");
-        int color = config.enabled ? STATUS_ON_COLOR : STATUS_OFF_COLOR;
-        context.text(client.font, status, config.hudX, config.hudY, color, true);
+        var font = client.font;
+        Component status = settings.enabled() ? STATUS_ON : STATUS_OFF;
+        int x = settings.hudX();
+        int y = settings.hudY();
+        context.fill(x - STATUS_PADDING, y - STATUS_PADDING,
+                x + font.width(status) + STATUS_PADDING, y + font.lineHeight + STATUS_PADDING, STATUS_BACKGROUND);
+        context.text(font, status, x, y, 0xFFFFFFFF, true);
     }
 
+    private static Component status(String key, int color) {
+        return Component.empty()
+                .append(Component.literal("AutoTorch: ").withColor(0xAAAAAA))
+                .append(Component.translatable(key).withColor(color));
+    }
 }

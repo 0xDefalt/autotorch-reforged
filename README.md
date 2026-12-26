@@ -1,71 +1,60 @@
-<p align="center">
-  <img src="src/main/resources/assets/autotorch/icon.png" alt="AutoTorch icon" width="112">
-</p>
+# Defalt's AutoTorch Reforged
 
-<h1 align="center">Defalt's AutoTorch Reforged</h1>
+[![Fabric](https://img.shields.io/badge/Fabric-mod_loader-796b5d)](https://github.com/topics/fabric)
+[![Minecraft](https://img.shields.io/badge/Minecraft-26.3-5b8731)](https://github.com/topics/minecraft)
+[![Mod](https://img.shields.io/badge/Mod-client--side-b4befe)](https://github.com/topics/mod)
 
-<p align="center">Automatically place torches from your offhand as you explore Minecraft.</p>
+Java mod with primary purpose of automatically placing torches.
 
-<p align="center">
-  <a href="#download-and-install">Download</a> ·
-  <a href="#configuration">Configuration</a> ·
-  <a href="#build-from-source">Build from source</a> ·
-  <a href="https://github.com/0xDefalt/autotorch-reforged/issues">Report an issue</a>
-</p>
+## Download
 
-## Download and install
+Download AutoTorch from [GitHub Releases](https://github.com/0xDefalt/autotorch-reforged/releases) or [Modrinth](https://modrinth.com/mod/defalts-autotorch-reforged/versions).
 
-Find a build for your Minecraft version on [Modrinth](https://modrinth.com/mod/defalts-autotorch-reforged/versions) or in [GitHub Releases](https://github.com/0xDefalt/autotorch-reforged/releases). Development builds are available as artifacts from successful [CI runs](https://github.com/0xDefalt/autotorch-reforged/actions/workflows/ci.yml?query=branch%3Adev).
+### Requirements
 
-**AutoTorch 1.5.0 targets Minecraft Java Edition 26.3.** Launch your instance with Java 25 and [Fabric Loader](https://fabricmc.net/use/installer/) 0.19.5 or newer. Put the AutoTorch JAR and the following Fabric mods for 26.3 in the instance's `mods` folder.
+- Minecraft Java Edition 26.3 and Java 25
+- Fabric Loader 0.19.5 or newer
+- Fabric API 0.166.2+26.3 or newer
+- Mod Menu 21.0.2 or newer
+- Pane 0.5.3 or newer for Minecraft 26.3 Fabric
 
-| Dependency | Minimum version |
-| --- | --- |
-| [Fabric API](https://modrinth.com/mod/fabric-api) | `0.166.2+26.3` |
-| [Mod Menu](https://modrinth.com/mod/modmenu) | `21.0.2` |
-| [Pane](https://modrinth.com/mod/pane) | `0.5.3` |
-
-Install AutoTorch on the client.
+Place the mod and its dependencies in your client's `mods` folder.
 
 ## Features
 
-### Torch placement
-
-- Equip a regular torch or a soul torch in your offhand. AutoTorch places it when block light at your feet falls below the configured threshold and the block can support a torch.
-- Press **Left Alt** to toggle AutoTorch. You can change the shortcut in Minecraft's key bindings.
-- Enable accurate placement to aim down during placement.
-
-### Status HUD
-
-- See whether AutoTorch is **ON** or **OFF** while playing.
-- Hide the status or move it using its X and Y coordinates.
+- Client-side only
+- In-game config screen via Mod Menu + Pane
+- Automatic torch placement from offhand
+- Toggle AutoTorch with a keybind
+- Configurable minimum light level
+- Accurate torch placement option
+- Persistent HUD status
+- HUD visibility control
+- HUD X/Y position control
 
 ## Configuration
 
-In **Mod Menu**, select **Defalt's AutoTorch Reforged** and click **Configure**. The Pane screen is available in English and Brazilian Portuguese.
+Open `Mod Menu -> Defalt's AutoTorch Reforged -> Configure`.
 
-| Section | Setting | Default |
-| --- | --- | --- |
-| Placement | Enable AutoTorch | On |
-| Placement | Minimum block light | `4` (range `1–14`) |
-| Placement | Accurate torch placement | Off |
-| HUD | Show status | On |
-| HUD | Status X and Y positions | `4, 4` (each `0–1000`) |
+### Available settings
 
-**Save** applies changes. **Cancel** or **Esc** discards them. **Restore defaults** fills the form with the original values so you can review them before saving.
+- `Enable AutoTorch`
+- `Minimum block light`
+- `Enable accurate torch placement`
+- `Show status`
+- `Status X position`
+- `Status Y position`
 
-AutoTorch reads existing settings from `config/defalt-autotorch-reforged.json` when you upgrade.
+The config file is at `config/defalt-autotorch-reforged.json`.
 
 ## Build from source
 
-With **JDK 25** selected, build and run the tests using the Gradle wrapper.
+Use JDK 25 and run `./gradlew build` (`.\gradlew.bat build` on Windows).
 
-```sh
-./gradlew build
-```
+## Credits
 
-On Windows, use `.\gradlew.bat build`. The installable JAR is in `build/libs/`. Use `./gradlew runClient` or `.\gradlew.bat runClient` to launch a development client.
+This project is a fork of [necessary129/minecraft-autotorch](https://github.com/necessary129/minecraft-autotorch).
 
-## Credits and license
+## License
 
-Defalt's AutoTorch Reforged is a fork of [necessary129/minecraft-autotorch](https://github.com/necessary129/minecraft-autotorch). The project is licensed under the [GNU Lesser General Public License v3.0 or later](LICENSE).
+[GNU Lesser General Public License v3.0 or later](LICENSE).

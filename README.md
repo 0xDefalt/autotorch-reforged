@@ -1,7 +1,7 @@
 # Defalt's AutoTorch Reforged
 
 [![Fabric](https://img.shields.io/badge/Fabric-mod_loader-796b5d)](https://github.com/topics/fabric)
-[![Minecraft](https://img.shields.io/badge/Minecraft-26.3-5b8731)](https://github.com/topics/minecraft)
+[![Minecraft](https://img.shields.io/badge/Minecraft-26.4-5b8731)](https://github.com/topics/minecraft)
 [![Mod](https://img.shields.io/badge/Mod-client--side-b4befe)](https://github.com/topics/mod)
 
 Java mod with primary purpose of automatically placing torches.
@@ -12,11 +12,11 @@ Download AutoTorch from [GitHub Releases](https://github.com/0xDefalt/autotorch-
 
 ### Requirements
 
-- Minecraft Java Edition 26.3 and Java 25
-- Fabric Loader 0.19.5 or newer
-- Fabric API 0.166.2+26.3 or newer
-- Mod Menu 21.0.2 or newer
-- Pane 0.5.3 or newer for Minecraft 26.3 Fabric
+- Minecraft Java Edition and Java
+- Fabric Loader
+- Fabric API
+- Mod Menu
+- Pane
 
 Place the mod and its dependencies in your client's `mods` folder.
 

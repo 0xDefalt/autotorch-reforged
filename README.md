@@ -8,12 +8,10 @@ Java mod with primary purpose of automatically placing torches.
 
 ## Download
 
-Download AutoTorch from [GitHub Releases](https://github.com/0xDefalt/autotorch-reforged/releases) or [Modrinth](https://modrinth.com/mod/defalts-autotorch-reforged/versions).
+Download from [GitHub Releases](https://github.com/0xDefalt/autotorch-reforged/releases) or [Modrinth](https://modrinth.com/mod/defalts-autotorch-reforged/versions).
 
 ### Requirements
 
-- Minecraft Java Edition and Java
-- Fabric Loader
 - Fabric API
 - Mod Menu
 - Pane

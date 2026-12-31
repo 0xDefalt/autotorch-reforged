@@ -20,7 +20,7 @@ public final class AutoTorchHudRenderer {
     }
 
     public static void register(ManageSettings settings) {
-        HudElementRegistry.addLast(STATUS_HUD_ID, (context, deltaTracker) -> render(context, settings.current()));
+        HudElementRegistry.addLast(STATUS_HUD_ID, context -> render(context, settings.current()));
     }
 
     private static void render(GuiGraphicsExtractor context, AutoTorchSettings settings) {
